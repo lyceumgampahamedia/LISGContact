@@ -48,7 +48,7 @@
         width: min(76vw, 292px);
         height: auto;
         max-width: none;
-        opacity: .55;
+        opacity: .8;
         object-fit: contain;
         object-position: bottom right;
         z-index: 3;
