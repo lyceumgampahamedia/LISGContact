@@ -39,12 +39,19 @@
         padding: 96px 16px max(28px, env(safe-area-inset-bottom));
     }
 
+    /* Keep the transparent student artwork anchored to the upper-right.
+       Width-based sizing avoids the artwork drifting on different phone aspect ratios. */
     .student-img {
-        top: 74px;
-        right: -29vw;
-        height: min(39svh, 360px);
-        max-width: 94vw;
+        top: 78px;
+        right: clamp(-26px, -5vw, -12px);
+        left: auto;
+        width: min(76vw, 292px);
+        height: auto;
+        max-width: none;
         opacity: .55;
+        object-fit: contain;
+        object-position: bottom right;
+        z-index: 3;
     }
 
     .hero-copy {
@@ -164,6 +171,13 @@
     .hero { padding-inline: 12px; }
     .topbar { padding-inline: 12px; }
     .logo { width: 132px; }
+
+    .student-img {
+        top: 76px;
+        right: -18px;
+        width: min(78vw, 270px);
+    }
+
     .hero-copy h1 { font-size: 2.6rem; }
     .trust-row div { font-size: .6rem; padding-inline: 5px; }
     .contact-card { padding-inline: 11px; }
