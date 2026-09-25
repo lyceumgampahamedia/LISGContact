@@ -1,0 +1,177 @@
+/* Mobile refinements for small screens and touch devices. */
+
+@media (max-width: 720px) {
+    html, body { min-width: 320px; }
+
+    .site-shell {
+        min-height: 100svh;
+        overflow: clip;
+    }
+
+    .background-img {
+        object-position: 63% center;
+    }
+
+    .topbar {
+        padding: max(14px, env(safe-area-inset-top)) 16px 14px;
+    }
+
+    .logo {
+        width: min(42vw, 150px);
+    }
+
+    .top-cta {
+        min-width: 44px;
+        min-height: 44px;
+        justify-content: center;
+        padding: 4px;
+    }
+
+    .top-cta-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .hero {
+        width: 100%;
+        min-height: auto;
+        gap: 24px;
+        padding: 96px 16px max(28px, env(safe-area-inset-bottom));
+    }
+
+    .student-img {
+        top: 74px;
+        right: -29vw;
+        height: min(39svh, 360px);
+        max-width: 94vw;
+        opacity: .55;
+    }
+
+    .hero-copy {
+        min-height: 0;
+        padding: 74px 0 0;
+        justify-content: flex-start;
+    }
+
+    .eyebrow {
+        position: relative;
+        z-index: 1;
+        max-width: 100%;
+        margin-bottom: 14px;
+        font-size: .64rem;
+        letter-spacing: .1em;
+    }
+
+    .eyebrow span { width: 24px; }
+
+    .hero-copy h1 {
+        position: relative;
+        z-index: 1;
+        font-size: clamp(2.7rem, 13.5vw, 4rem);
+        line-height: .96;
+        letter-spacing: -.07em;
+    }
+
+    .hero-copy > p {
+        position: relative;
+        z-index: 1;
+        max-width: 34rem;
+        margin-top: 16px;
+        font-size: .94rem;
+        line-height: 1.55;
+    }
+
+    .hero-actions {
+        position: relative;
+        z-index: 1;
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .primary-action,
+    .text-action {
+        min-height: 48px;
+    }
+
+    .primary-action {
+        width: 100%;
+        justify-content: center;
+        padding-inline: 16px;
+    }
+
+    .text-action {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 4px;
+        font-size: .88rem;
+    }
+
+    .trust-row {
+        position: relative;
+        z-index: 1;
+        gap: 6px;
+        margin-top: 18px;
+    }
+
+    .trust-row div {
+        flex: 1 1 auto;
+        justify-content: center;
+        min-height: 36px;
+        padding: 7px 8px;
+        font-size: .65rem;
+    }
+
+    .contact-card {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 20px 14px 14px;
+        border-radius: 22px;
+        transform: none;
+    }
+
+    .card-heading { gap: 12px; }
+    .card-heading h2 { font-size: 1.45rem; }
+    .card-icon { width: 42px; height: 42px; border-radius: 13px; }
+    .card-intro { margin: 11px 0 16px; font-size: .84rem; }
+
+    .contact-list { gap: 8px; }
+
+    .contact-link {
+        grid-template-columns: 40px minmax(0, 1fr) auto;
+        min-height: 58px;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 14px;
+    }
+
+    .icon-box { width: 40px; height: 40px; border-radius: 11px; }
+    .contact-copy strong { font-size: .84rem; }
+    .contact-copy small { font-size: .61rem; }
+
+    .social-row {
+        margin-top: 16px;
+        padding-top: 14px;
+    }
+
+    .social-links a {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero { padding-inline: 12px; }
+    .topbar { padding-inline: 12px; }
+    .logo { width: 132px; }
+    .hero-copy h1 { font-size: 2.6rem; }
+    .trust-row div { font-size: .6rem; padding-inline: 5px; }
+    .contact-card { padding-inline: 11px; }
+}
+
+@media (hover: none) {
+    .contact-link:hover,
+    .primary-action:hover,
+    .social-links a:hover,
+    .top-cta:hover { transform: none; }
+}
