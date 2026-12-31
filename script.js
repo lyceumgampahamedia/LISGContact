@@ -32,7 +32,43 @@
         });
     }
 
-    // One-click copy for phone numbers & email with accessible toast feedback
+    // Campaign UTM attribution (e.g. ?utm_source=billboard or ?utm_source=video_ad)
+    const params = new URLSearchParams(window.location.search);
+    const campaignSource = params.get('utm_source') || params.get('source') || '';
+    const campaignName = params.get('utm_campaign') || '';
+
+    if (campaignSource) {
+        const refTag = campaignName ? `${campaignSource} / ${campaignName}` : campaignSource;
+        const baseMessage = `Hello, I would like to inquire about admissions at Lyceum International School Gampaha. (Ref: ${refTag})`;
+        const encoded = encodeURIComponent(baseMessage);
+
+        document.querySelectorAll('a[data-whatsapp-link]').forEach((link) => {
+            link.href = `https://wa.me/94774508698?text=${encoded}`;
+        });
+    }
+
+    // Lightweight outbound click tracking (forwards to GA4 gtag or Plausible when installed)
+    const trackEvent = (action) => {
+        const payload = {
+            event_category: 'engagement',
+            event_label: action,
+            campaign_source: campaignSource || 'direct',
+            campaign_name: campaignName || 'none',
+        };
+
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', action, payload);
+        }
+        if (typeof window.plausible === 'function') {
+            window.plausible(action, { props: { source: payload.campaign_source } });
+        }
+    };
+
+    document.querySelectorAll('[data-track]').forEach((el) => {
+        el.addEventListener('click', () => trackEvent(el.dataset.track));
+    });
+
+    // One-click copy for phone numbers, WhatsApp, & email with accessible toast feedback
     const toast = document.getElementById('copyToast');
     const copyButtons = document.querySelectorAll('.copy-btn[data-copy]');
     let toastTimer = null;
